@@ -73,7 +73,7 @@ export default async function PrintPage({ params, searchParams }: PageProps) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{title} — Psalm 119:9</title>
+        <title>{`${title} — Psalm 119:9`}</title>
         <style>{`
           * { box-sizing: border-box; margin: 0; padding: 0; }
           body {

@@ -92,7 +92,7 @@ export default function JournalClient({ prayers: initial, userId }: Props) {
     } else if (contentVal) {
       supabase.from("prayers")
         .insert({ user_id: userId, title: titleVal, content: contentVal })
-        .select().single()
+        .select().single<Prayer>()
         .then(({ data }) => { if (data) setPrayers(prev => [data, ...prev]); });
     }
   }
