@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Menu, X, LogIn, LogOut, Bookmark, StickyNote, CalendarDays, Search, Sun, Moon, Info, BookHeart } from "lucide-react";
+import { ChevronLeft, ChevronRight, Menu, X, LogIn, LogOut, Bookmark, CalendarDays, Search, Sun, Moon, Info, BookHeart } from "lucide-react";
 import AppLogo from "@/components/AppLogo";
 import HistorySection from "@/components/HistorySection";
 import { useTheme } from "@/components/ThemeProvider";
@@ -22,15 +22,13 @@ interface ReaderLayoutProps {
   children: React.ReactNode;
   verses?: { number: number; text: string }[];
   onHighlightVerse?: (verse: number | null) => void;
-  bookmarkPositions?: Record<string, number>;
-  noteChapters?: Record<string, number[]>;
   backHref?: string;
   backLabel?: string;
 }
 
 const DESKTOP_BREAKPOINT = 1024;
 
-export default function ReaderLayout({ book, chapter, translation, user, preferredTranslation = null, children, verses = [], onHighlightVerse, bookmarkPositions = {}, noteChapters = {}, backHref, backLabel }: ReaderLayoutProps) {
+export default function ReaderLayout({ book, chapter, translation, user, preferredTranslation = null, children, verses = [], onHighlightVerse, backHref, backLabel }: ReaderLayoutProps) {
   const router = useRouter();
   const supabase = createClient();
   const { theme, mounted, toggle, fontSize, incFontSize, decFontSize, showSections, toggleShowSections } = useTheme();
@@ -281,8 +279,6 @@ export default function ReaderLayout({ book, chapter, translation, user, preferr
       {searchOpen && (
         <SearchPanel
           translation={translation}
-          currentBookId={book.id}
-          currentChapter={chapter}
           verses={verses}
           onClose={() => setSearchOpen(false)}
           onHighlightVerse={(v) => { onHighlightVerse?.(v); setSearchOpen(false); }}
@@ -299,6 +295,7 @@ function BookItem({ b, active, activeChapter, onSelect }: {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (active) ref.current?.scrollIntoView({ block: "center", behavior: "instant" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on mount
   }, []);
   return (
     <div ref={ref}>

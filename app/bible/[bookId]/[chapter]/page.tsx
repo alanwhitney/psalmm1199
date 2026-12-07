@@ -56,24 +56,15 @@ export default async function BiblePage({ params, searchParams }: PageProps) {
   let initialNotes: Note[] = [];
   let highlights: Highlight[] = [];
 
-  let bookmarkPositions: Record<string, number> = {};
-  let noteChapters: Record<string, number[]> = {};
-
   if (user) {
-    const [{ data: bm }, { data: nt }, { data: hl }, { data: allBookmarks }, { data: allNotes }] = await Promise.all([
+    const [{ data: bm }, { data: nt }, { data: hl }] = await Promise.all([
       supabase.from("bookmarks").select("*").eq("user_id", user.id).eq("book_id", book.id).eq("chapter", chapterNum).eq("translation", translation).maybeSingle(),
       supabase.from("notes").select("*").eq("user_id", user.id).eq("book_id", book.id).eq("chapter", chapterNum).order("verse", { ascending: true }),
       supabase.from("highlights").select("*").eq("user_id", user.id).eq("book_id", book.id).eq("chapter", chapterNum).eq("translation", translation),
-      supabase.from("bookmarks").select("book_id, chapter").eq("user_id", user.id),
-      supabase.from("notes").select("book_id, chapter").eq("user_id", user.id),
     ]);
     bookmark = bm;
     initialNotes = (nt ?? []) as Note[];
     highlights = hl ?? [];
-    bookmarkPositions = Object.fromEntries((allBookmarks ?? []).map(b => [b.book_id, b.chapter]));
-    for (const n of allNotes ?? []) {
-      (noteChapters[n.book_id] ??= []).push(n.chapter);
-    }
   }
 
   const mapPlaces = getChapterPlaces(bookId.toUpperCase(), chapterNum);
@@ -90,8 +81,6 @@ export default async function BiblePage({ params, searchParams }: PageProps) {
       initialNotes={initialNotes}
       initialHighlights={highlights}
       openNote={noteParam === "1"}
-      bookmarkPositions={bookmarkPositions}
-      noteChapters={noteChapters}
       backHref={backHref}
       backLabel={backLabel}
       mapPlaces={mapPlaces}

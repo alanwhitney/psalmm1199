@@ -3,7 +3,7 @@ import { fetchChapter } from "@/lib/bible-api";
 import { BOOK_BY_ID } from "@/lib/books";
 import { Translation, Note, TRANSLATIONS } from "@/types";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { WJ_OPEN, WJ_CLOSE, stripWj } from "@/lib/bible-api";
+import { WJ_OPEN, WJ_CLOSE } from "@/lib/bible-api";
 import PrintTrigger from "./PrintTrigger";
 
 interface PageProps {

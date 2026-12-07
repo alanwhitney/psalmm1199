@@ -16,8 +16,6 @@ interface SearchResult {
 
 interface SearchPanelProps {
   translation: Translation;
-  currentBookId: string;
-  currentChapter: number;
   verses: { number: number; text: string }[];
   onClose: () => void;
   onHighlightVerse: (verse: number | null) => void;
@@ -25,8 +23,6 @@ interface SearchPanelProps {
 
 export default function SearchPanel({
   translation,
-  currentBookId,
-  currentChapter,
   verses,
   onClose,
   onHighlightVerse,

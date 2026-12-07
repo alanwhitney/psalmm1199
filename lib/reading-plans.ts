@@ -15,11 +15,6 @@ export interface ReadingPlan {
   readings: PlanReading[];
 }
 
-// Helper to expand a range of chapters for a book
-function chapters(bookId: string, from: number, to: number) {
-  return Array.from({ length: to - from + 1 }, (_, i) => ({ bookId, chapter: from + i }));
-}
-
 // ── Bible in a Year (365 days) ──
 // Sequential OT + NT interleaved reading
 function buildBibleInAYear(): PlanReading[] {

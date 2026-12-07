@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import AppLogo from "@/components/AppLogo";
 import { createClient } from "@/lib/supabase/client";
-import { getLastPositionUrl } from "@/lib/last-position";
+import LastPositionLink from "@/components/ui/LastPositionLink";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 
 const inputClass = "w-full px-3 py-2.5 bg-surface-overlay border border-line-subtle rounded-lg text-[13px] text-ink-primary outline-none box-border";
 const labelClass = "block text-[11px] text-ink-secondary font-semibold mb-1.5 uppercase tracking-[0.05em]";
 
 export default function SignupPage() {
-  const router = useRouter();
   const supabase = createClient();
 
   const [email, setEmail] = useState("");
@@ -154,9 +152,9 @@ export default function SignupPage() {
         </p>
 
         <p className="text-center mt-3">
-          <Link href={typeof window !== "undefined" ? getLastPositionUrl() : "/bible/PSA/119"} className="text-xs text-ink-muted no-underline">
+          <LastPositionLink className="text-xs text-ink-muted no-underline">
             Continue reading without an account →
-          </Link>
+          </LastPositionLink>
         </p>
       </div>
     </div>

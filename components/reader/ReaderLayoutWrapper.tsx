@@ -18,8 +18,6 @@ interface Props {
   initialNotes: Note[];
   initialHighlights: Highlight[];
   openNote?: boolean;
-  bookmarkPositions?: Record<string, number>;
-  noteChapters?: Record<string, number[]>;
   backHref?: string;
   backLabel?: string;
   mapPlaces?: MapPlace[];
@@ -28,7 +26,7 @@ interface Props {
 }
 
 export default function ReaderLayoutWrapper({
-  book, chapter, translation, user, preferredTranslation = null, chapterData, initialBookmark, initialNotes, initialHighlights, openNote, bookmarkPositions = {}, noteChapters = {}, backHref, backLabel, mapPlaces = [], compareTranslation = null, compareData = null,
+  book, chapter, translation, user, preferredTranslation = null, chapterData, initialBookmark, initialNotes, initialHighlights, openNote, backHref, backLabel, mapPlaces = [], compareTranslation = null, compareData = null,
 }: Props) {
   const [verses, setVerses] = useState<{ number: number; text: string }[]>([]);
   const [highlightVerse, setHighlightVerse] = useState<number | null>(null);
@@ -49,8 +47,6 @@ export default function ReaderLayoutWrapper({
       preferredTranslation={preferredTranslation}
       verses={verses}
       onHighlightVerse={setHighlightVerse}
-      bookmarkPositions={bookmarkPositions}
-      noteChapters={noteChapters}
       backHref={backHrefWithNote}
       backLabel={backLabel}
     >

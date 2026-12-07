@@ -108,6 +108,7 @@ export default function StudyPanel({
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset when the chapter changes
     setIntroOpen(false);
     if (!cache.has(chapterKey)) loadChapter();
     else setError(null);

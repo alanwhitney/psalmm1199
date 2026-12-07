@@ -38,7 +38,7 @@ export default async function AboutPage() {
         {/* Name verse */}
         <div className="bg-surface-raised border border-line-subtle border-l-[3px] border-l-gold rounded-xl px-6 py-5 mb-8">
           <p className="text-[15px] text-ink-primary font-reading leading-[1.8] mb-2 italic">
-            "Wherewithal shall a young man cleanse his way? By taking heed thereto according to thy word."
+            &ldquo;Wherewithal shall a young man cleanse his way? By taking heed thereto according to thy word.&rdquo;
           </p>
           <p className="text-xs text-gold font-semibold m-0">— Psalm 119:9 (KJV)</p>
         </div>

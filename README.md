@@ -1,6 +1,6 @@
 # Psalm 119:9 — Bible Reader
 
-A clean, distraction-free Bible reading app with bookmarks, verse notes, highlights, a reading plan, and a prayer journal. Built with Next.js 14, Supabase, and Tailwind CSS.
+A clean, distraction-free Bible reading app with bookmarks, verse notes, highlights, a reading plan, and a prayer journal. Built with Next.js 16, Supabase, and Tailwind CSS.
 
 **Live app:** [psalm1199.com](https://psalm1199.com)
 
@@ -26,7 +26,7 @@ A clean, distraction-free Bible reading app with bookmarks, verse notes, highlig
 
 ## Stack
 
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 16 (App Router)
 - **Database / Auth:** Supabase (Postgres + Row Level Security)
 - **Styling:** Tailwind CSS v3
 - **Bible text:** [api.bible](https://scripture.api.bible) (KJV, NKJV, NIV, CEV) + [ESV API](https://api.esv.org)

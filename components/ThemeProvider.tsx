@@ -31,6 +31,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme") as Theme | null;
     const storedSize = parseInt(localStorage.getItem("fontSize") ?? "", 10);
+    // Read after mount so server and first client render match
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(storedTheme ?? "dark");
     setFontSize(Number.isNaN(storedSize) ? FONT_DEFAULT : storedSize);
     setShowSections(localStorage.getItem("showSections") === "true");

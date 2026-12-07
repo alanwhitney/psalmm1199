@@ -71,6 +71,7 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
     const url = new URL(window.location.href);
     if (noteOpen) { url.searchParams.set("note", "1"); } else { url.searchParams.delete("note"); }
     window.history.replaceState(null, "", url.toString());
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- parent callback isn't memoized
   }, [noteOpen]);
 
   const [selectedVerse, setSelectedVerse] = useState<number | null>(null);
@@ -108,6 +109,7 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
 
   useEffect(() => {
     if (chapterData) onVersesReady?.(chapterData.verses.map(v => ({ ...v, text: stripWj(v.text) })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- parent callback isn't memoized
   }, [chapterData]);
 
   useEffect(() => {
@@ -116,13 +118,11 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
 
   useEffect(() => {
     if (externalHighlight != null) flashAndScroll(externalHighlight, SCROLL_DELAY_EXTERNAL);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalHighlight]);
 
   useEffect(() => {
     const match = window.location.hash.match(/^#v(\d+)$/);
     if (match) flashAndScroll(parseInt(match[1], 10), SCROLL_DELAY_HASH);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [copied, setCopied] = useState(false);
@@ -303,7 +303,6 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
     const id = entry.strongs;
     if (id in concordanceCacheRef.current || id in concordanceErrorRef.current) return;
     fetchConcordance(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeStrongsKey, strongsCache]);
 
   useEffect(() => {
@@ -311,7 +310,6 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
     const id = strongsModal.strongs;
     if (id in concordanceCacheRef.current || id in concordanceErrorRef.current) return;
     fetchConcordance(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [strongsModal]);
 
   function selectVerse(num: number) {
@@ -464,6 +462,19 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
       : d.toLocaleDateString();
   }
 
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [readProgress, setReadProgress] = useState(0);
+
+  const scrollKey = `scroll:${book.id}:${chapter}`;
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || window.location.hash) return;
+    const saved = sessionStorage.getItem(scrollKey);
+    if (saved) el.scrollTop = parseInt(saved, 10);
+  }, [scrollKey]);
+
   if (!chapterData) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4 py-20 px-6 text-ink-secondary">
@@ -483,19 +494,6 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
 
   const prevChapter = chapter > 1 ? chapter - 1 : null;
   const nextChapter = chapter < book.chapters ? chapter + 1 : null;
-
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const scrollSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [readProgress, setReadProgress] = useState(0);
-
-  const scrollKey = `scroll:${book.id}:${chapter}`;
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || window.location.hash) return;
-    const saved = sessionStorage.getItem(scrollKey);
-    if (saved) el.scrollTop = parseInt(saved, 10);
-  }, [scrollKey]);
 
   return (
     <div className="flex h-full relative">
@@ -555,7 +553,7 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
 
               {/* Notes */}
               <button
-                onClick={() => { if (!user) { router.push("/auth/login"); return; } noteOpen ? setNoteOpen(false) : openNotes(); }}
+                onClick={() => { if (!user) { router.push("/auth/login"); return; } if (noteOpen) setNoteOpen(false); else openNotes(); }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${noteOpen ? "border-line bg-surface-overlay text-ink-primary" : notes.length > 0 ? "border-line-subtle bg-surface-raised text-ink-primary" : "border-line-subtle bg-surface-raised text-ink-secondary"}`}
               >
                 <StickyNote size={13} />

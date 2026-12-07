@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { BookOpen, CheckCircle, Circle, ChevronRight, Plus, Trash2, CalendarDays } from "lucide-react";
 import { READING_PLANS, PLAN_BY_ID } from "@/lib/reading-plans";
@@ -24,7 +24,6 @@ interface Props {
 
 export default function PlanTab({ userId, initialPlans, initialCompletions, defaultTranslation = "KJV" }: Props) {
   const supabase = createClient();
-  const [isPending, startTransition] = useTransition();
 
   const [userPlans, setUserPlans] = useState<UserPlan[]>(initialPlans);
   const [completions, setCompletions] = useState<Set<string>>(

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bookmark, StickyNote, Trash2, ChevronRight, ChevronUp, ChevronDown, CalendarDays, Search, X, ChevronsRight, Download } from "lucide-react";
+import { Bookmark, StickyNote, Trash2, ChevronRight, ChevronUp, ChevronDown, Search, X, ChevronsRight, Download } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Bookmark as BookmarkType, Note } from "@/types";
@@ -49,8 +49,10 @@ export default function BookmarksClient({ bookmarks: initial, notes, userId, use
   const [bookmarks, setBookmarks] = useState(initial);
 
   // Props change without a remount on router.refresh() or ?tab= links from the menu
-  useEffect(() => { setBookmarks(initial); }, [initial]);
-  useEffect(() => { if (tabParam) setTab(tabParam); }, [tabParam]);
+  const [prevInitial, setPrevInitial] = useState(initial);
+  if (initial !== prevInitial) { setPrevInitial(initial); setBookmarks(initial); }
+  const [prevTabParam, setPrevTabParam] = useState(tabParam);
+  if (tabParam !== prevTabParam) { setPrevTabParam(tabParam); if (tabParam) setTab(tabParam); }
 
   useEffect(() => {
     if (renderedAt <= latestRenderedAt) router.refresh();
@@ -117,7 +119,7 @@ export default function BookmarksClient({ bookmarks: initial, notes, userId, use
     const b = bookmarks[index + dir];
     if (!a || !b) return;
     let aSorted = b.sorted_at;
-    let bSorted = a.sorted_at;
+    const bSorted = a.sorted_at;
     if (aSorted === bSorted) {
       // Tie (shouldn't normally happen) — nudge so the swap actually sticks
       aSorted = new Date(new Date(b.sorted_at).getTime() - dir).toISOString();

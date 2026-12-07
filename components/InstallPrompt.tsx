@@ -30,8 +30,7 @@ export default function InstallPrompt() {
       !/chrome|crios|fxios/i.test(ua);
 
     if (isIOS) {
-      setPlatform("ios");
-      const t = setTimeout(() => setVisible(true), 12000);
+      const t = setTimeout(() => { setPlatform("ios"); setVisible(true); }, 12000);
       return () => clearTimeout(t);
     }
 

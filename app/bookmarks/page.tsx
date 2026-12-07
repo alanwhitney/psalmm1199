@@ -45,6 +45,7 @@ export default async function BookmarksPage() {
         userPlans={userPlans ?? []}
         completions={completions ?? []}
         studyGroups={studyGroups}
+        // eslint-disable-next-line react-hooks/purity -- server component, runs once per request
         renderedAt={Date.now()}
       />
     </AppLayout>

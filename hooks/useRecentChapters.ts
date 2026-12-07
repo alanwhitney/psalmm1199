@@ -49,6 +49,7 @@ export function useRecentChapters(current?: RecentChapter): RecentChapter[] {
         const rest = list.filter((e) => e !== prev);
         const updated = [{ bookId, bookName, chapter, translation, verse: prev?.verse }, ...rest].slice(0, 5);
         localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from localStorage
         setHistory(updated);
       } else {
         setHistory(list);

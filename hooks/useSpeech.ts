@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, useSyncExternalStore } from "react";
 
 export type SpeechState = "idle" | "playing" | "paused";
 
@@ -16,9 +16,11 @@ async function waitForVoices(synth: SpeechSynthesis): Promise<void> {
   });
 }
 
+const subscribe = () => () => {};
+
 export function useSpeech(verses: Verse[]) {
   // Detected after mount so server and first client render match (avoids a hydration mismatch)
-  const [supported, setSupported] = useState(false);
+  const supported = useSyncExternalStore(subscribe, () => "speechSynthesis" in window, () => false);
   const [state, setState] = useState<SpeechState>("idle");
   const [activeVerse, setActiveVerse] = useState<number | null>(null);
   const [rate, setRate] = useState(1);
@@ -27,10 +29,7 @@ export function useSpeech(verses: Verse[]) {
   const offsetsRef = useRef<{ number: number; start: number }[]>([]);
 
   useEffect(() => {
-    if ("speechSynthesis" in window) {
-      synthRef.current = window.speechSynthesis;
-      setSupported(true);
-    }
+    if ("speechSynthesis" in window) synthRef.current = window.speechSynthesis;
     return () => synthRef.current?.cancel();
   }, []);
 
@@ -82,6 +81,7 @@ export function useSpeech(verses: Verse[]) {
     setTimeout(() => {
       synth.speak(buildUtterance(rate));
     }, 100);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- buildUtterance only reads verses
   }, [verses, rate]);
 
   const pause = useCallback(() => {
@@ -110,6 +110,7 @@ export function useSpeech(verses: Verse[]) {
     setTimeout(() => {
       synth.speak(buildUtterance(r));
     }, 100);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- buildUtterance only reads verses
   }, [state, verses]);
 
   return { supported, state, activeVerse, rate, changeRate, play, pause, resume, stop };

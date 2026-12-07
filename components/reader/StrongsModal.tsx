@@ -56,6 +56,8 @@ export default function StrongsModal({
   useEffect(() => {
     const id = modal.strongs;
     bodyRef.current?.scrollTo({ top: 0 });
+    // Reset per-entry UI when the modal moves to another Strong's number
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDefExpanded(false);
     setShowAllKids(false);
     setLexiconError(false);
