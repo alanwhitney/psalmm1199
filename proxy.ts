@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { lastPositionUrl } from "@/lib/last-position";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request: { headers: request.headers } });
@@ -30,19 +31,18 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Redirect signed-in users away from auth pages
+  // Signed-in users skip the landing and auth pages and resume where they left off
   if (user && (
+    request.nextUrl.pathname === "/" ||
     request.nextUrl.pathname.startsWith("/auth/login") ||
     request.nextUrl.pathname.startsWith("/auth/signup")
   )) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/bible/PSA/119";
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(new URL(lastPositionUrl(request.cookies.get("last_position")?.value), request.url));
   }
 
   return response;
 }
 
 export const config = {
-  matcher: ["/bookmarks/:path*", "/auth/login", "/auth/signup"],
+  matcher: ["/", "/bookmarks/:path*", "/auth/login", "/auth/signup"],
 };

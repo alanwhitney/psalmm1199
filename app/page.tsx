@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AppLogo from "@/components/AppLogo";
+import LastPositionLink from "@/components/ui/LastPositionLink";
 import { getVerseOfTheDay } from "@/lib/verse-of-the-day";
 
 export default function HomePage() {
@@ -41,12 +42,9 @@ export default function HomePage() {
 
         {/* Buttons */}
         <div className="flex flex-col gap-2.5 items-center">
-          <Link
-            href="/bible/PSA/119"
-            className="px-8 py-3 bg-gold text-surface font-bold text-[13px] rounded-lg no-underline inline-block"
-          >
+          <LastPositionLink className="px-8 py-3 bg-gold text-surface font-bold text-[13px] rounded-lg no-underline inline-block">
             Open Bible
-          </Link>
+          </LastPositionLink>
           <Link
             href="/auth/login"
             className="px-8 py-3 bg-surface-raised border border-line-subtle text-ink-primary text-[13px] rounded-lg no-underline inline-block"
