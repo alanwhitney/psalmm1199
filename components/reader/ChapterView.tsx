@@ -48,9 +48,11 @@ interface ChapterViewProps {
   onVersesReady?: (verses: { number: number; text: string }[]) => void;
   externalHighlight?: number | null;
   mapPlaces?: MapPlace[];
+  initialSelectedVerse?: number | null;
+  onSelectedVerseChange?: (verse: number | null) => void;
 }
 
-export default function ChapterView({ book, chapter, translation, chapterData, user, initialBookmark, initialNotes, initialHighlights, openNote, onNoteOpenChange, onVersesReady, externalHighlight, mapPlaces = [] }: ChapterViewProps) {
+export default function ChapterView({ book, chapter, translation, chapterData, user, initialBookmark, initialNotes, initialHighlights, openNote, onNoteOpenChange, onVersesReady, externalHighlight, mapPlaces = [], initialSelectedVerse = null, onSelectedVerseChange }: ChapterViewProps) {
   const router = useRouter();
   const supabase = createClient();
   const { showSections } = useTheme();
@@ -74,12 +76,25 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
     // eslint-disable-next-line react-hooks/exhaustive-deps -- parent callback isn't memoized
   }, [noteOpen]);
 
-  const [selectedVerse, setSelectedVerse] = useState<number | null>(null);
+  // Seeded from the parent so a selection survives the remount on a translation switch
+  const [selectedVerse, setSelectedVerse] = useState<number | null>(initialSelectedVerse);
   const [flashVerse, setFlashVerse] = useState<number | null>(null);
 
   useEffect(() => {
     if (selectedVerse != null) recordRecentVerse(book.id, chapter, selectedVerse);
+    onSelectedVerseChange?.(selectedVerse);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- parent callback isn't memoized
   }, [selectedVerse, book.id, chapter]);
+
+  // Translation switch: bring the carried-over verse into view (verse lengths differ between translations)
+  useEffect(() => {
+    if (initialSelectedVerse == null || window.location.hash) return;
+    const t = setTimeout(() => {
+      document.getElementById(`v${initialSelectedVerse}`)?.scrollIntoView({ block: "center" });
+    }, SCROLL_DELAY_HASH);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount only
+  }, []);
 
   // Briefly highlight a verse — used when arriving via search or external link
   function flashAndScroll(verseNum: number, delayMs: number) {

@@ -31,6 +31,9 @@ export default function ReaderLayoutWrapper({
   const [verses, setVerses] = useState<{ number: number; text: string }[]>([]);
   const [highlightVerse, setHighlightVerse] = useState<number | null>(null);
   const [noteOpen, setNoteOpen] = useState(openNote ?? false);
+  // Selected verse, tagged with its chapter: carried into the new ChapterView when only the translation changes
+  const chapterKey = `${book.id}:${chapter}`;
+  const [selected, setSelected] = useState<{ chapterKey: string; verse: number } | null>(null);
 
   const backHrefWithNote = backHref
     ? `${backHref}${noteOpen ? `${backHref.includes("?") ? "&" : "?"}note=1` : ""}`
@@ -75,6 +78,8 @@ export default function ReaderLayoutWrapper({
           onVersesReady={setVerses}
           externalHighlight={highlightVerse}
           mapPlaces={mapPlaces}
+          initialSelectedVerse={selected?.chapterKey === chapterKey ? selected.verse : null}
+          onSelectedVerseChange={(verse) => setSelected(verse == null ? null : { chapterKey, verse })}
         />
       )}
     </ReaderLayout>
