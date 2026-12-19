@@ -127,9 +127,11 @@ export default function ChapterView({ book, chapter, translation, chapterData, u
     // eslint-disable-next-line react-hooks/exhaustive-deps -- parent callback isn't memoized
   }, [chapterData]);
 
+  // Selected verse rides along as a 4th field so "back" links can reopen on it
   useEffect(() => {
-    document.cookie = `last_position=${book.id}:${chapter}:${translation};path=/;max-age=${60 * 60 * 24 * 365}`;
-  }, [book.id, chapter, translation]);
+    const verse = selectedVerse != null ? `:${selectedVerse}` : "";
+    document.cookie = `last_position=${book.id}:${chapter}:${translation}${verse};path=/;max-age=${60 * 60 * 24 * 365}`;
+  }, [book.id, chapter, translation, selectedVerse]);
 
   useEffect(() => {
     if (externalHighlight != null) flashAndScroll(externalHighlight, SCROLL_DELAY_EXTERNAL);

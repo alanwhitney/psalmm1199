@@ -10,7 +10,7 @@ const DEFAULT_LABEL = "Reading";
  */
 export function lastPositionUrl(cookieValue: string | undefined): string {
   if (!cookieValue) return DEFAULT;
-  const [bookId, chapter, translation] = cookieValue.split(":");
+  const [bookId, chapter, translation, verse] = cookieValue.split(":");
   const book = BOOK_BY_ID[bookId];
   const chapterNum = parseInt(chapter, 10);
   if (
@@ -20,18 +20,27 @@ export function lastPositionUrl(cookieValue: string | undefined): string {
     chapterNum <= book.chapters &&
     (TRANSLATIONS as string[]).includes(translation)
   ) {
-    return `/bible/${bookId}/${chapterNum}?t=${translation}`;
+    const v = parseVerse(verse);
+    return `/bible/${bookId}/${chapterNum}?t=${translation}${v ? `#v${v}` : ""}`;
   }
   return DEFAULT;
 }
 
+/** Optional 4th cookie field: the verse selected when the reader left the chapter. */
+function parseVerse(raw: string | undefined): number | null {
+  if (!raw || !/^\d{1,3}$/.test(raw)) return null;
+  const n = parseInt(raw, 10);
+  return n >= 1 ? n : null;
+}
+
 export function lastPositionLabel(cookieValue: string | undefined): string {
   if (!cookieValue) return DEFAULT_LABEL;
-  const [bookId, chapter] = cookieValue.split(":");
+  const [bookId, chapter, , verse] = cookieValue.split(":");
   const book = BOOK_BY_ID[bookId];
   const chapterNum = parseInt(chapter, 10);
   if (book && !isNaN(chapterNum) && chapterNum >= 1 && chapterNum <= book.chapters) {
-    return `${book.name} ${chapterNum}`;
+    const v = parseVerse(verse);
+    return `${book.name} ${chapterNum}${v ? `:${v}` : ""}`;
   }
   return DEFAULT_LABEL;
 }
